@@ -15,7 +15,7 @@ All the content lives in the `data` folder. Open any file in Excel or Google She
 | File | What it controls |
 |---|---|
 | `scenarios.csv` | Every card, choice, outcome and silver lining |
-| `chapters.csv` | Chapter names and years |
+| `chapters.csv` | Chapter names, years, and which moments each chapter gets (`showcase_slots`, `full_slots`: `love`, `life`, or `love?` for a love moment only when one fits) |
 | `endings.csv` | The lines on the final screen |
 | `bucket_list.csv` | The bucket list and what checks each item |
 | `settings.csv` | Name, birth year, closing line, QR code link |
@@ -29,6 +29,7 @@ There is one row per possible outcome. Rows with the same `card_id` belong to th
 | `card_id` | A short unique name, like `bar` |
 | `chapter` | 1 to 5, or `any` |
 | `type` | `crossroads` (the class decides) or `curveball` (face down, life happens) |
+| `track` | For curveballs. `love` cards fill the relationship moment in each chapter, `life` cards fill the rest |
 | `class_votes` | For curveballs in showcase mode. `yes` stops for a class vote, `no` lets it play out |
 | `requires` | When this card can show up. Leave it blank for always |
 | `card_weight` | How likely the card is to be drawn. Higher means more often |

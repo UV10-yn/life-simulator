@@ -166,7 +166,7 @@ async function load(){
       const id=r.card_id||cur;if(!id)return;cur=id;
       if(!cards[id]){cards[id]={id,choices:[]};order.push(id)}
       const c=cards[id];
-      ["chapter","type","class_votes","requires","card_weight","title","setup"].forEach(k=>{if(r[k]&&!c[k])c[k]=r[k]});
+      ["chapter","type","track","class_votes","requires","card_weight","title","setup"].forEach(k=>{if(r[k]&&!c[k])c[k]=r[k]});
       let x=c.choices.find(y=>y.label==(r.choice||""));
       if(!x){x={label:r.choice||"",outs:[]};c.choices.push(x)}
       if(r.outcome)x.outs.push({w:+r.outcome_weight||1,tone:(r.tone||"good").toLowerCase(),text:r.outcome,opp:r.opportunity,fx:r.effects,label:r.timeline_label});
@@ -189,19 +189,24 @@ function reset(){
 const tpl=s=>esc(s).replace(/\{(\w+)\}/g,(_,k)=>esc(k=="age"?S.year-birth():k=="year"?S.year:S.st[k]??""));
 
 function startChapter(){
-  S.ci++;const c=D.chapters[S.ci],n=S.mode=="show"?1:2;
-  const ys=[];for(let i=0;i<n;i++)ys.push(c.end-c.start<2?c.end:rnd(c.start+1,c.end));
-  S.evs=[{type:"crossroads",year:c.start}].concat(ys.sort((a,b)=>a-b).map(y=>({type:"curveball",year:y})));
+  S.ci++;const c=D.chapters[S.ci];
+  const slots=((S.mode=="show"?c.showcase_slots:c.full_slots)||(S.mode=="show"?"life":"life,life")).split(",").map(x=>x.trim()).filter(Boolean).sort((x,y)=>(y.startsWith("love")?1:0)-(x.startsWith("love")?1:0));
+  const span=c.end-c.start<2;
+  const yr=t=>span?c.end:t.startsWith("love")?rnd(c.start+1,Math.min(c.end,c.start+3)):rnd(c.start+1,c.end);
+  S.evs=[{type:"crossroads",year:c.start}].concat(slots.map(t=>({type:"curveball",track:t.replace("?",""),optional:t.endsWith("?"),year:yr(t)})).sort((a,b)=>a.year-b.year));
   S.ei=-1;nextEvent();
 }
-function draw(type){
-  const ch=D.chapters[S.ci].chapter;
-  const pool=D.cards.filter(c=>(+c.chapter==ch||c.chapter=="any")&&(c.type||"curveball")==type&&!S.used.has(c.id)&&test(c.requires,S.st));
+function draw(e){
+  const ch=String(D.chapters[S.ci].chapter);
+  const ok=c=>{const cs=String(c.chapter||"").split("|").map(x=>x.trim());return cs.includes(ch)||cs.includes("any")};
+  const base=D.cards.filter(c=>ok(c)&&(c.type||"curveball")==e.type&&!S.used.has(c.id)&&test(c.requires,S.st));
+  let pool=e.type=="crossroads"?base:base.filter(c=>(c.track||"life")==e.track);
+  if(!pool.length&&e.type!="crossroads"&&!e.optional)pool=base;
   return pool.length?pickW(pool,c=>+c.card_weight||1):null;
 }
 function nextEvent(){
   while(++S.ei<S.evs.length){
-    const e=S.evs[S.ei],c=draw(e.type);
+    const e=S.evs[S.ei],c=draw(e);
     if(!c){e.skip=true;continue}
     S.used.add(c.id);e.card=c;S.year=Math.max(S.year,e.year);e.flipped=e.type=="crossroads";
     return;
