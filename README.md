@@ -15,7 +15,7 @@ All the content lives in the `data` folder. Open any file in Excel or Google She
 | File | What it controls |
 |---|---|
 | `scenarios.csv` | Every card, choice, outcome and silver lining |
-| `chapters.csv` | Chapter names, years, and which moments each chapter gets (`showcase_slots`, `full_slots`: `love`, `life`, or `love?` for a love moment only when one fits) |
+| `chapters.csv` | Chapter names, years, and which moments each chapter gets (`showcase_slots`, `full_slots`: `love`, `life`, or `love?` for a love moment only when one fits, add `!` to let it play out without a vote in showcase mode) |
 | `endings.csv` | The lines on the final screen |
 | `bucket_list.csv` | The bucket list and what checks each item |
 | `settings.csv` | Name, birth year, closing line, QR code link |

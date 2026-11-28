@@ -193,7 +193,7 @@ function startChapter(){
   const slots=((S.mode=="show"?c.showcase_slots:c.full_slots)||(S.mode=="show"?"life":"life,life")).split(",").map(x=>x.trim()).filter(Boolean).sort((x,y)=>(y.startsWith("love")?1:0)-(x.startsWith("love")?1:0));
   const span=c.end-c.start<2;
   const yr=t=>span?c.end:t.startsWith("love")?rnd(c.start+1,Math.min(c.end,c.start+3)):rnd(c.start+1,c.end);
-  S.evs=[{type:"crossroads",year:c.start}].concat(slots.map(t=>({type:"curveball",track:t.replace("?",""),optional:t.endsWith("?"),year:yr(t)})).sort((a,b)=>a.year-b.year));
+  S.evs=[{type:"crossroads",year:c.start}].concat(slots.map(t=>({type:"curveball",track:t.replace(/[?!]/g,""),optional:t.includes("?"),auto:t.includes("!"),year:yr(t)})).sort((a,b)=>a.year-b.year));
   S.ei=-1;nextEvent();
 }
 function draw(e){
@@ -213,7 +213,7 @@ function nextEvent(){
   }
 }
 const active=()=>S.evs[S.ei];
-const voteNeeded=c=>{const labeled=c.choices.length>1||c.choices[0].label;if(!labeled)return false;return c.type=="crossroads"||S.mode=="full"||(c.class_votes||"").toLowerCase()=="yes"};
+const voteNeeded=(c,e)=>{const labeled=c.choices.length>1||c.choices[0].label;if(!labeled)return false;if(c.type=="crossroads"||S.mode=="full")return true;if(e&&e.auto)return false;return (c.class_votes||"").toLowerCase()=="yes"};
 function resolve(e,i,auto){
   const ch=e.card.choices[i];if(!ch||!ch.outs.length)return;
   const o=pickW(ch.outs,x=>x.w),b={...S.st};
@@ -233,13 +233,13 @@ function resolve(e,i,auto){
 }
 function choose(i){
   if(S.phase!="chapter")return;const e=active();
-  if(!e||!e.flipped||e.result||!voteNeeded(e.card))return;
+  if(!e||!e.flipped||e.result||!voteNeeded(e.card,e))return;
   resolve(e,i,false);render(true);
 }
 function flip(){
   if(S.phase!="chapter")return;const e=active();if(!e||e.flipped)return;
   e.flipped=true;
-  if(!voteNeeded(e.card))resolve(e,Math.floor(Math.random()*e.card.choices.length),true);
+  if(!voteNeeded(e.card,e))resolve(e,Math.floor(Math.random()*e.card.choices.length),true);
   render(true);
 }
 function next(){
