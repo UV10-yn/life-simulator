@@ -1,26 +1,22 @@
 section,requires,text
-work,path=player&ucl=1,Living the life of a professional player
-work,company=2,Sold my company and now invest in the next generation
-work,ucl=1,Coached on the Champions League stage
-work,national=1,Represented Israel from the sideline
-work,program=1,Running my own youth development program
-work,company=1,Built my own fan engagement company
-work,path=player,Lived the life of a professional player
-work,path=coach,Coaching the next generation of players
-work,path=business,Built a career in sports business
-work,,Built a life around the game I love
+story,ucl=1,The kid from Ra'anana who coached on the Champions League stage
+story,company=2,"Built a company, sold it, and kept going"
+story,national=1,Came home to represent Israel from the sideline
+story,history~player&history~business,From the pitch to the front office
+story,history~player&history~coach,From player to coach
+story,program=1,Gave the game back to the next generation
+story,path=player,A life spent on the pitch
+story,path=coach,Coaching the next generation of players
+story,company=1,Built my own company in sports
+story,path=business,Built a career in sports business
+story,,Built a life around the game I love
 love,love=married&kids>=2,"Married, with a house full of kids and noise"
-love,love=married&kids>=1,"Married, with a kid who already has a left foot"
+love,love=married&kids>=1,"Married, with a kid who has their own dreams"
 love,love=married,Married to my best friend
 love,love=partner,"With my partner, no rush, very happy"
 love,love=dating,Falling for someone new
 love,friend>=1,"Single, surrounded by friends who feel like family"
-love,,"Single and free, and loving it"
-home,city=Tel Aviv,"Tel Aviv, close to my parents and the beach"
-home,city=Miami,"Miami, sunshine and soccer"
-home,city=NYC,"New York, the city that never slows down"
-home,travel>=4,Wherever the next flight goes
-home,,"{city}, with family in Israel one flight away"
+love,,"Single, and at peace with it"
 impact,impact>=4,Hundreds of young players and professionals carry my lessons forward
 impact,impact>=2,People I coached and mentored are now leading others
-impact,,"A team, a family, and friends who know I always showed up"
+impact,,A family and friends who know I always showed up

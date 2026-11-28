@@ -7,15 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  warm, personal, match day energy, readable from the back row
-   IDEA   a life lived like a season, every year a marker on the timeline and every choice a card
-   PICTURE the growing timeline band plus the live story card the class plays
-   COLOUR and TYPE  Northwestern purple, pitch green, yellow card accent; Barlow Condensed over Barlow
-   LAYOUT  top bar, timeline band, story card with the life snapshot beside it, stacking on phones */
+/* VOICE  warm, honest, match day energy, readable from the back row
+   IDEA   a life lived like a season, each chapter one screen, every choice a card
+   PICTURE the growing timeline band plus the chapter page the class plays
+   COLOUR and TYPE  Northwestern purple, pitch green, yellow card accent, slate for hard moments; Barlow Condensed over Barlow
+   LAYOUT  top bar, timeline band, chapter column with the life snapshot beside it, stacking on phones */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#120a22);--ink:light-dark(#170d28,#f3effa);--soft:light-dark(#5b5170,#b8aecb);
 --card:light-dark(#f4f0fa,#1d1433);--line:light-dark(#ddd3ec,#3a2c58);
---purple:#4E2A84;--pink:light-dark(#4E2A84,#c7b3ee);--pitch:light-dark(#1d6b43,#0f3d26);--y:#ffd23f;--good:light-dark(#1d6b43,#6fd39d)}
+--purple:#4E2A84;--pink:light-dark(#4E2A84,#c7b3ee);--pitch:light-dark(#1d6b43,#0f3d26);--y:#ffd23f;--good:light-dark(#1d6b43,#6fd39d);
+--mixed:light-dark(#6b5a8f,#4b3d6b);--hard:light-dark(#2f2a3a,#2a2533)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -25,45 +26,53 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 .top{background:var(--purple);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
 .top .disp{font-size:28px}.top small{display:block;font-size:14px;opacity:.85}
 .ghost{background:transparent;border:2px solid rgba(255,255,255,.6);border-radius:999px;padding:8px 18px;min-height:44px;color:#fff;font-weight:600}
-.band{background:var(--pitch);color:#fff;padding:16px max(5vw,16px)}
-.tl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;max-width:1240px;margin:0 auto}
-.tl .ch{flex:none;align-self:stretch;display:flex;align-items:center;font:800 15px "Barlow Condensed",sans-serif;color:var(--y);padding:0 4px;writing-mode:vertical-rl;transform:rotate(180deg)}
-.mk{flex:none;width:150px;scroll-snap-align:end;background:rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 10px;animation:pop .4s ease}
-.mk b{display:block;font:800 20px "Barlow Condensed",sans-serif;color:var(--y)}
+.band{background:var(--pitch);color:#fff;padding:14px max(5vw,16px);position:sticky;top:0;z-index:5}
+.tl{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;max-width:1240px;margin:0 auto}
+.tl .ch{flex:none;align-self:stretch;display:flex;align-items:center;font:800 15px "Barlow Condensed",sans-serif;color:var(--y);writing-mode:vertical-rl;transform:rotate(180deg)}
+.mk{flex:none;width:150px;background:rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:7px 10px;animation:pop .4s ease}
+.mk b{display:block;font:800 19px "Barlow Condensed",sans-serif;color:var(--y)}
 .mk span{display:block;font-size:14px;line-height:1.25}
-.mk.now{border-color:var(--y)}
-.tl .empty{opacity:.8;font-size:15px;padding:10px 0}
+.mk.hard{border-style:dashed}.mk.now{border-color:var(--y);border-style:solid}
+.tl .empty{opacity:.85;font-size:15px;padding:8px 0}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.stage{max-width:1240px;margin:0 auto;padding:clamp(22px,3.5vw,44px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.scene{animation:pop .45s ease}
-.when{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.stage{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,40px) max(5vw,16px) 80px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.chead{margin-bottom:18px}
+.chead h2{font-size:clamp(38px,5vw,56px);color:var(--pink)}
+.chead p{margin:6px 0 0;color:var(--soft);font-size:18px}
+.pills{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .pill{background:var(--y);color:#1b1200;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
 .pill.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.scene h2{font-size:clamp(34px,4.6vw,52px);color:var(--pink);margin-bottom:10px}
-.lead{font-size:19px;color:var(--soft);max-width:62ch;margin:0 0 22px}
-.opts{display:grid;gap:12px}
-.opt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;min-height:80px;transition:transform .15s,border-color .15s}
+.ev{border-top:2px solid var(--line);padding-top:18px;margin-top:18px;animation:pop .45s ease}
+.ev h3{font-size:32px;color:var(--pink);margin-bottom:6px}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 18px;min-height:68px;transition:transform .15s,border-color .15s}
 .opt:hover{transform:translateY(-2px);border-color:var(--pink)}
-.num{width:52px;height:52px;border-radius:14px;background:var(--purple);color:#fff;display:grid;place-items:center;font:800 26px "Barlow Condensed",sans-serif}
-.opt h3{font-size:26px}
-.go{background:var(--purple);color:#fff;border:0;border-radius:999px;padding:14px 30px;min-height:52px;font-weight:600;font-size:18px;margin:20px 10px 0 0}
+.num{width:48px;height:48px;border-radius:12px;background:var(--purple);color:#fff;display:grid;place-items:center;font:800 24px "Barlow Condensed",sans-serif}
+.opt b{font:800 24px "Barlow Condensed",sans-serif}
+.opt b small{display:block;font:500 15px Barlow,sans-serif;color:var(--soft)}
+.go{background:var(--purple);color:#fff;border:0;border-radius:999px;padding:14px 30px;min-height:52px;font-weight:600;font-size:18px;margin:22px 10px 0 0}
 .go:hover{filter:brightness(1.15)}
-.go.alt{background:transparent;color:var(--pink);border:2px solid var(--pink)}
-.res{background:var(--purple);color:#fff;border-radius:20px;padding:clamp(20px,3vw,30px)}
-.res .picked{font-size:15px;opacity:.85;margin-bottom:6px}
-.res p{margin:0;font-size:21px;max-width:60ch}
-.sil{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
-.sil b{font:800 20px "Barlow Condensed",sans-serif;color:var(--y);display:block}
-.facedown{width:min(100%,360px);aspect-ratio:3/4;border:3px solid var(--y);border-radius:22px;background:var(--pitch);color:#fff;display:grid;place-items:center;text-align:center;background-image:radial-gradient(circle at 50% 50%,transparent 58px,rgba(255,255,255,.2) 59px 61px,transparent 62px),linear-gradient(transparent calc(50% - 1px),rgba(255,255,255,.2) 0 calc(50% + 1px),transparent 0);transition:transform .2s}
-.facedown:hover{transform:rotate(-2deg) scale(1.02)}
-.facedown .disp{font-size:44px;color:var(--y)}.facedown small{display:block;margin-top:6px;font-size:15px}
-.side{display:grid;gap:16px;position:sticky;top:16px}
+.res{color:#fff;border-radius:18px;padding:clamp(18px,2.6vw,26px);background:var(--purple)}
+.res.mixed{background:var(--mixed)}.res.hard{background:var(--hard);border:2px solid #5d5570}
+.res .picked{font-size:15px;opacity:.85;margin-bottom:4px}
+.res p{margin:0;font-size:20px;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:14px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:3px 10px;border-radius:999px}
+.opp{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}
+.opp b{font:800 20px "Barlow Condensed",sans-serif;color:var(--y);display:block}
+.flip{width:100%;display:flex;gap:18px;align-items:center;text-align:left;border:3px solid var(--y);border-radius:18px;background:var(--pitch);color:#fff;padding:18px 22px;min-height:96px;background-image:radial-gradient(circle at 92% 50%,transparent 34px,rgba(255,255,255,.2) 35px 37px,transparent 38px);transition:transform .15s}
+.flip:hover{transform:scale(1.01)}
+.flip .disp{font-size:34px;color:var(--y)}.flip small{display:block;font-size:15px;opacity:.9}
+.side{display:grid;gap:16px;position:sticky;top:130px}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px}
 .panel h3{font-size:24px;color:var(--pink);margin-bottom:6px}
-.snap{display:grid;gap:8px;margin:0}
-.snap div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;font-size:16px}
+.snap{display:grid;gap:4px;margin:0}
+.snap div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;font-size:16px;padding:3px 6px;border-radius:8px}
+.snap div.chg{animation:hl 2.2s ease}
+@keyframes hl{0%,40%{background:var(--y);color:#1b1200}100%{background:transparent}}
 .snap dt{color:var(--soft)}.snap dd{margin:0;font-weight:600}
-.bl{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:16px}
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:16px}
 .bl li{display:flex;gap:10px;align-items:center}
 .bl i{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px}
 .bl li.on i{background:var(--good);border-color:var(--good);color:#fff}
@@ -72,7 +81,8 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 .end div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
 .end b{display:block;font:800 20px "Barlow Condensed",sans-serif;color:var(--pink)}
 .end span{font-size:16px}
-.close{font:800 clamp(26px,3.2vw,36px)/1.15 "Barlow Condensed",sans-serif;color:var(--pink);max-width:30ch;margin:22px 0 4px}
+.close{font:800 clamp(24px,3vw,34px)/1.15 "Barlow Condensed",sans-serif;color:var(--pink);max-width:34ch;margin:22px 0 4px}
+.tally{font-size:16px;color:var(--soft)}
 .share{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:24px;background:var(--pitch);color:#fff;border-radius:20px;padding:20px}
 .share #qr{background:#fff;padding:10px;border-radius:12px;line-height:0}
 .share h3{font-size:30px;color:var(--y)}.share p{margin:4px 0 0;font-size:16px;overflow-wrap:anywhere}
@@ -80,7 +90,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 .keys{font-size:14px;color:var(--soft);margin-top:18px}
 .err{background:var(--card);border:2px solid var(--y);border-radius:16px;padding:20px}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.side{position:static}}
-@media(max-width:600px){.end,.modes{grid-template-columns:minmax(0,1fr)}.mk{width:124px}.go{width:100%;margin-right:0}}
+@media(max-width:600px){.end,.modes{grid-template-columns:minmax(0,1fr)}.mk{width:124px}.go{width:100%;margin-right:0}.band{position:static}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -104,8 +114,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const $=id=>document.getElementById(id);
 
 function parseCSV(t){
-  const rows=[];let row=[],f="",q=false;
-  t=t.replace(/^﻿/,"");
+  const rows=[];let row=[],f="",q=false;t=t.replace(/^﻿/,"");
   for(let i=0;i<t.length;i++){const c=t[i];
     if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
     else if(c=='"')q=true;else if(c==","){row.push(f);f=""}
@@ -115,25 +124,29 @@ function parseCSV(t){
   const h=rows.shift().map(s=>s.trim());
   return rows.filter(r=>r.some(x=>x.trim()!=="")).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??"").trim()])));
 }
-
-/* conditions like  love=dating|partner & money>=3 , or sports=1|path=player */
+/* conditions: love=dating|partner & money>=3 , sports=1|path=player , history~player */
 function test(cond,st){
   if(!cond)return true;
   return cond.split("&").every(cl=>{
     const parts=cl.split("|").map(s=>s.trim()).filter(Boolean);let last=null;
     return parts.some(p=>{
-      const m=p.match(/^([\w]+)\s*(>=|<=|!=|=|>|<)\s*(.*)$/);
+      const m=p.match(/^(\w+)\s*(>=|<=|!=|=|>|<|~)\s*(.*)$/);
       let k,op,v;if(m){[,k,op,v]=m;last=[k,op]}else if(last){[k,op]=last;v=p}else return false;
-      const a=st[k]??"",num=!isNaN(parseFloat(v))&&!isNaN(parseFloat(a===""?0:a));
-      const A=num?parseFloat(a===""?0:a):String(a).toLowerCase(),B=num?parseFloat(v):v.toLowerCase();
+      const raw=st[k]??"";
+      if(op=="~")return String(raw).toLowerCase().includes(v.toLowerCase());
+      const num=!isNaN(parseFloat(v))&&(raw===""||!isNaN(parseFloat(raw)));
+      const A=num?parseFloat(raw===""?0:raw):String(raw).toLowerCase(),B=num?parseFloat(v):v.toLowerCase();
       return op=="="?A==B:op=="!="?A!=B:op==">="?A>=B:op=="<="?A<=B:op==">"?A>B:A<B});
   });
 }
 function applyFx(fx,st){
   (fx||"").split(";").map(s=>s.trim()).filter(Boolean).forEach(e=>{
     let m=e.match(/^(\w+)\s*([+-])=\s*(-?[\d.]+)$/);
-    if(m){st[m[1]]=(parseFloat(st[m[1]])||0)+(m[2]=="+"?1:-1)*parseFloat(m[3]);return}
-    m=e.match(/^(\w+)\s*=\s*(.*)$/);if(m)st[m[1]]=isNaN(+m[2])||m[2]===""?m[2]:+m[2];
+    if(m){st[m[1]]=Math.max(0,(parseFloat(st[m[1]])||0)+(m[2]=="+"?1:-1)*parseFloat(m[3]));return}
+    m=e.match(/^(\w+)\s*=\s*(.*)$/);if(!m)return;
+    let v=m[2].replace(/\{(\w+)\}/g,(_,k)=>st[k]??"");v=isNaN(+v)||v===""?v:+v;
+    if(m[1]=="path"&&v!=st.path)st.history+=">"+v;
+    st[m[1]]=v;
   });
 }
 const pickW=(arr,w)=>{const t=arr.reduce((s,x)=>s+Math.max(0,w(x)),0);let r=Math.random()*t;for(const x of arr){r-=Math.max(0,w(x));if(r<=0)return x}return arr[arr.length-1]};
@@ -141,6 +154,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 
 let D,S,cfg={};
 const LOVE={single:"Single",dating:"Dating someone special",partner:"In a serious relationship",married:"Married"};
+const LOVETAG={single:"Single again",dating:"Dating someone",partner:"In a relationship",married:"Married"};
 
 async function load(){
   try{
@@ -150,69 +164,85 @@ async function load(){
     const cards={},order=[];let cur=null;
     sc.forEach(r=>{
       const id=r.card_id||cur;if(!id)return;cur=id;
-      if(!cards[id]){cards[id]={id,choices:[],chapter:0};order.push(id)}
+      if(!cards[id]){cards[id]={id,choices:[]};order.push(id)}
       const c=cards[id];
-      ["chapter","type","requires","card_weight","title","setup"].forEach(k=>{if(r[k]&&!c[k])c[k]=r[k]});
-      let ch=c.choices.find(x=>x.label==(r.choice||""));
-      if(!ch){ch={label:r.choice||"",outs:[]};c.choices.push(ch)}
-      if(r.outcome)ch.outs.push({w:+r.outcome_weight||1,text:r.outcome,sil:r.silver_lining,fx:r.effects,label:r.timeline_label});
+      ["chapter","type","class_votes","requires","card_weight","title","setup"].forEach(k=>{if(r[k]&&!c[k])c[k]=r[k]});
+      let x=c.choices.find(y=>y.label==(r.choice||""));
+      if(!x){x={label:r.choice||"",outs:[]};c.choices.push(x)}
+      if(r.outcome)x.outs.push({w:+r.outcome_weight||1,tone:(r.tone||"good").toLowerCase(),text:r.outcome,opp:r.opportunity,fx:r.effects,label:r.timeline_label});
     });
-    D={cards:order.map(i=>cards[i]),chapters:ch.map(c=>({...c,chapter:+c.chapter,start:+c.start_year,end:+c.end_year})).sort((a,b)=>a.chapter-b.chapter),endings:en,bucket:bu};
+    D={cards:order.map(i=>cards[i]).filter(c=>c.choices.some(x=>x.outs.length)),chapters:ch.map(c=>({...c,chapter:+c.chapter,start:+c.start_year,end:+c.end_year})).sort((a,b)=>a.chapter-b.chapter),endings:en,bucket:bu};
     $("brand").textContent=cfg.title||"My Life Simulator";$("who").textContent=(cfg.name||"")+" · Designing Your Life showcase";
     document.title=cfg.title||"My Life Simulator";
     reset();
   }catch(e){
-    $("scene").innerHTML='<div class="err"><h2>Could not load the scenario sheets</h2><p class="lead">The page reads its stories from the data folder. Open it from GitHub Pages, or run a local server in the project folder (for example python3 -m http.server) and open localhost in the browser.</p></div>';
+    $("scene").innerHTML='<div class="err"><h2>Could not load the scenario sheets</h2><p class="lead">The page reads its stories from the data folder. Open it from GitHub Pages, or run python3 -m http.server in the project folder and open localhost.</p></div>';
   }
-}
-
-function reset(){
-  S={st:{path:"student",city:cfg.start_city||"Evanston",job:cfg.start_job||"",love:"single",kids:0,dog:0,money:1,shape:1,parents:0,sports:0,impact:0,travel:0,dreamcity:0},
-     phase:"start",mode:"show",ci:0,queue:[],card:null,year:2026,used:new Set(),marks:[],result:null};
-  render();
 }
 const birth=()=>+cfg.birth_year||2002;
+const shareUrl=()=>cfg.share_url||location.href.split("#")[0];
+function reset(){
+  S={st:{path:"student",history:"student",city:cfg.start_city||"Evanston",job:cfg.start_job||"",love:"single",kids:0,dog:0,money:1,shape:1,parents:0,sports:0,impact:0,travel:0,dreamcity:0,company:0},
+     phase:"start",mode:"show",ci:-1,evs:[],ei:0,year:2026,used:new Set(),marks:[],changed:new Set(),tones:{good:0,mixed:0,hard:0}};
+  render();
+}
 const tpl=s=>esc(s).replace(/\{(\w+)\}/g,(_,k)=>esc(k=="age"?S.year-birth():k=="year"?S.year:S.st[k]??""));
 
-function buildChapter(){
-  const c=D.chapters[S.ci],n=S.mode=="show"?1:2,q=[];
-  const span=Math.max(1,c.end-c.start);
-  q.push({type:"crossroads",year:c.start});
-  const ys=[];for(let i=0;i<n;i++)ys.push(span<2?c.end:rnd(c.start+1,c.end-(c.chapter==D.chapters.length?0:1)));
-  ys.sort((a,b)=>a-b).forEach(y=>q.push({type:"curveball",year:y}));
-  S.queue=q;
+function startChapter(){
+  S.ci++;const c=D.chapters[S.ci],n=S.mode=="show"?1:2;
+  const ys=[];for(let i=0;i<n;i++)ys.push(c.end-c.start<2?c.end:rnd(c.start+1,c.end));
+  S.evs=[{type:"crossroads",year:c.start}].concat(ys.sort((a,b)=>a-b).map(y=>({type:"curveball",year:y})));
+  S.ei=-1;nextEvent();
 }
-function drawCard(slot){
+function draw(type){
   const ch=D.chapters[S.ci].chapter;
-  const pool=D.cards.filter(c=>(+c.chapter==ch||c.chapter=="any")&&(c.type||"curveball")==slot.type&&!S.used.has(c.id)&&test(c.requires,S.st));
-  if(!pool.length)return null;
-  return pickW(pool,c=>+c.card_weight||1);
+  const pool=D.cards.filter(c=>(+c.chapter==ch||c.chapter=="any")&&(c.type||"curveball")==type&&!S.used.has(c.id)&&test(c.requires,S.st));
+  return pool.length?pickW(pool,c=>+c.card_weight||1):null;
 }
-function advance(){
-  while(true){
-    if(!S.queue.length){
-      if(S.ci>=D.chapters.length-1){S.phase="end";S.year=D.chapters.at(-1).end;return}
-      S.ci++;buildChapter();
-    }
-    const slot=S.queue.shift(),c=drawCard(slot);
-    if(!c)continue;
-    S.used.add(c.id);S.card=c;S.year=Math.max(S.year,slot.year);S.result=null;
-    S.phase=c.type=="crossroads"?"choose":"facedown";return;
+function nextEvent(){
+  while(++S.ei<S.evs.length){
+    const e=S.evs[S.ei],c=draw(e.type);
+    if(!c){e.skip=true;continue}
+    S.used.add(c.id);e.card=c;S.year=Math.max(S.year,e.year);e.flipped=e.type=="crossroads";
+    return;
   }
 }
-function choose(i){
-  const c=S.card;if(!c||S.phase!="choose")return;
-  const ch=c.choices[i];if(!ch||!ch.outs.length)return;
-  const o=pickW(ch.outs,x=>x.w);
+const active=()=>S.evs[S.ei];
+const voteNeeded=c=>{const labeled=c.choices.length>1||c.choices[0].label;if(!labeled)return false;return c.type=="crossroads"||S.mode=="full"||(c.class_votes||"").toLowerCase()=="yes"};
+function resolve(e,i,auto){
+  const ch=e.card.choices[i];if(!ch||!ch.outs.length)return;
+  const o=pickW(ch.outs,x=>x.w),b={...S.st};
   applyFx(o.fx,S.st);
-  S.marks.push({year:S.year,age:S.year-birth(),label:o.label||c.title,ch:D.chapters[S.ci].title});
-  S.result={choice:ch.label,o};S.phase="result";render();
+  const tags=[],chg=new Set(),s=S.st;
+  if(s.city!=b.city){tags.push("Moved to "+s.city);chg.add("Home")}
+  if(s.job!=b.job){tags.push("New role");chg.add("Work")}
+  if(s.love!=b.love){tags.push(LOVETAG[s.love]||s.love);chg.add("Love")}
+  if(+s.kids>+b.kids){tags.push(+s.kids-+b.kids>1?"Twins":"New baby");chg.add("Family")}
+  if(+s.dog>+b.dog){tags.push("Got a dog");chg.add("Dog")}
+  if(+s.parents>+b.parents)tags.push("Gave back to my parents");
+  if(+s.shape<+b.shape)tags.push("My body took a hit");if(+s.shape>+b.shape)tags.push("Back in shape");
+  if(+s.money>+b.money)tags.push("More money");if(+s.money<+b.money)tags.push("Money got tight");
+  e.result={choice:ch.label,auto,o,tags};S.changed=chg;S.tones[o.tone]=(S.tones[o.tone]||0)+1;
+  S.marks.push({year:e.year,age:e.year-birth(),label:o.label||e.card.title,ch:D.chapters[S.ci].title,tone:o.tone});
+  nextEvent();
+}
+function choose(i){
+  if(S.phase!="chapter")return;const e=active();
+  if(!e||!e.flipped||e.result||!voteNeeded(e.card))return;
+  resolve(e,i,false);render(true);
+}
+function flip(){
+  if(S.phase!="chapter")return;const e=active();if(!e||e.flipped)return;
+  e.flipped=true;
+  if(!voteNeeded(e.card))resolve(e,Math.floor(Math.random()*e.card.choices.length),true);
+  render(true);
 }
 function next(){
-  if(S.phase=="start"){S.ci=0;buildChapter();advance()}
-  else if(S.phase=="result")advance();
-  else if(S.phase=="facedown"){S.phase="choose";if(S.card.choices.length==1&&!S.card.choices[0].label){render();return}}
-  else return;
+  if(S.phase=="start"){S.phase="chapter";startChapter();render(true);scrollTo({top:0});return}
+  if(S.phase!="chapter"||active())return;
+  S.changed=new Set();
+  if(S.ci>=D.chapters.length-1){S.phase="end";S.year=D.chapters.at(-1).end}
+  else startChapter();
   render();scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -220,56 +250,67 @@ function timeline(){
   if(!S.marks.length){$("tl").innerHTML='<div class="empty">Fall 2026. Age '+(2026-birth())+'. '+esc(cfg.start_job||"")+'. The story starts here.</div>';return}
   let last="";
   $("tl").innerHTML=S.marks.map((m,i)=>{const sep=m.ch!=last?'<div class="ch">'+esc(m.ch)+'</div>':"";last=m.ch;
-    return sep+'<div class="mk'+(i==S.marks.length-1?" now":"")+'"><b>'+m.year+' · '+m.age+'</b><span>'+esc(m.label)+'</span></div>'}).join("");
+    return sep+'<div class="mk '+(m.tone=="hard"?"hard ":"")+(i==S.marks.length-1?"now":"")+'"><b>'+m.year+' · '+m.age+'</b><span>'+esc(m.label)+'</span></div>'}).join("");
   const tl=$("tl");requestAnimationFrame(()=>tl.scrollTo({left:tl.scrollWidth,behavior:"smooth"}));
 }
 function snapshot(){
-  const s=S.st,kids=+s.kids||0;
-  const rows=[["Year",S.year+" · age "+(S.year-birth())],["Home",s.city],["Work",s.job],["Love",LOVE[s.love]||s.love],["Family",kids?kids+(kids>1?" kids":" kid"):"No kids yet"],["Dog",+s.dog?"Yes, best friend":"Not yet"]];
-  $("snap").innerHTML=rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join("");
+  const s=S.st,kids=+s.kids||0,age=S.year-birth();
+  const rows=[["Year",S.year+" · age "+age],["Home",s.city],["Work",s.job],["Love",LOVE[s.love]||s.love],["Family",kids?kids+(kids>1?" kids":" kid"):(age>=45?"No kids":"No kids yet")],["Dog",+s.dog?"Yes, my best friend":"Not yet"]];
+  $("snap").innerHTML=rows.map(r=>'<div class="'+(S.changed.has(r[0])?"chg":"")+'"><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join("");
   const end=S.phase=="end";
   $("bucket").innerHTML=D.bucket.map(b=>{const on=b.requires?test(b.requires,s):end;return '<li class="'+(on?"on":"")+'"><i>'+(on?"✓":"")+'</i>'+esc(b.dream)+'</li>'}).join("");
 }
 function ending(sec){
   const m=D.endings.filter(e=>e.section==sec&&test(e.requires,S.st));
-  if(!m.length)return"";
-  const best=m.filter(e=>e.requires);return tpl((best[0]||m[0]).text);
+  return m.length?tpl((m.find(e=>e.requires)||m[0]).text):"";
+}
+function evHTML(e,isActive){
+  const c=e.card,id=isActive?' id="active"':"";
+  const pills='<div class="pills"><span class="pill">'+e.year+' · age '+(e.year-birth())+'</span><span class="pill alt">'+(c.type=="crossroads"?"Crossroads":"Life happens")+'</span></div>';
+  if(!e.flipped)return '<div class="ev"'+id+'>'+pills+'<button class="flip" data-a="flip"><div><div class="disp">Meanwhile…</div><small>Something happens that is not up to us. Tap or press Space to flip.</small></div></button></div>';
+  let h='<div class="ev"'+id+'>'+pills+'<h3>'+tpl(c.title)+'</h3><p class="lead">'+tpl(c.setup)+'</p>';
+  if(!e.result){
+    h+='<div class="opts">'+c.choices.map((x,i)=>'<button class="opt" data-i="'+i+'"><div class="num">'+(i+1)+'</div><b>'+tpl(x.label)+'</b></button>').join("")+'</div>';
+  }else{
+    const r=e.result;
+    h+='<div class="res '+esc(r.o.tone)+'">'+(r.choice?'<div class="picked">'+(r.auto?"I chose ":"We chose ")+tpl(r.choice)+'</div>':"")+'<p>'+tpl(r.o.text)+'</p>'+(r.tags.length?'<div class="tags">'+r.tags.map(t=>'<span>'+esc(t)+'</span>').join("")+'</div>':"")+(r.o.opp?'<div class="opp"><b>The Opportunity</b>'+tpl(r.o.opp)+'</div>':"")+'</div>';
+  }
+  return h+'</div>';
 }
 function scene(){
-  const p=S.phase,c=S.card,ch=D.chapters[S.ci];let h="";
-  const head=()=>'<div class="when"><span class="pill">'+S.year+' · age '+(S.year-birth())+'</span><span class="pill alt">Chapter '+ch.chapter+' · '+esc(ch.title)+'</span>'+(c.type=="curveball"?'<span class="pill alt">Life happens</span>':'<span class="pill alt">Crossroads</span>')+'</div>';
+  const p=S.phase;let h="";
   if(p=="start"){
-    h='<div class="when"><span class="pill">Fall 2026 · age '+(2026-birth())+'</span></div><h2>You are in control of the next 30 years of my life</h2><p class="lead">At every crossroads you choose my next move. Some cards are out of anyone\'s control. Life is random, so the same choices will not lead to the same life twice. Watch what happens to my bucket list along the way.</p><div class="modes"><button class="opt" data-m="show"><div class="num">1</div><div><h3>Showcase</h3><span class="lead" style="font-size:16px;margin:0">Short version, about 5 minutes</span></div></button><button class="opt" data-m="full"><div class="num">2</div><div><h3>Full life</h3><span class="lead" style="font-size:16px;margin:0">More cards per chapter</span></div></button></div><p class="keys">Keys for the presenter. 1, 2, 3 to pick. Space to flip a card. Enter to continue.</p>';
-  }else if(p=="facedown"){
-    h=head()+'<h2>Something unexpected happens</h2><p class="lead">This part is not up to us. Flip the card.</p><button class="facedown" data-a="flip"><div><div class="disp">Life happens</div><small>Tap or press Space</small></div></button>';
-  }else if(p=="choose"){
-    const solo=c.choices.length==1&&!c.choices[0].label;
-    h=head()+'<h2>'+tpl(c.title)+'</h2><p class="lead">'+tpl(c.setup)+'</p>'+(solo?'<button class="go" data-i="0">See what happens</button>':'<div class="opts">'+c.choices.map((x,i)=>'<button class="opt" data-i="'+i+'"><div class="num">'+(i+1)+'</div><div><h3>'+tpl(x.label)+'</h3></div></button>').join("")+'</div>');
-  }else if(p=="result"){
-    const r=S.result;
-    h=head()+'<h2>'+tpl(c.title)+'</h2><div class="res">'+(r.choice?'<div class="picked">We chose '+tpl(r.choice)+'</div>':"")+'<p>'+tpl(r.o.text)+'</p>'+(r.o.sil?'<div class="sil"><b>Why this is still a win</b>'+tpl(r.o.sil)+'</div>':"")+'</div><button class="go" data-a="next">'+(S.queue.length||S.ci<D.chapters.length-1?"Keep living":"See how my life turned out")+'</button>';
+    h='<div class="pills"><span class="pill">Fall 2026 · age '+(2026-birth())+'</span></div><div class="chead"><h2>You are in control of the next 30 years of my life</h2></div><p class="lead">At every crossroads you choose my next move. Then life happens, and some of it is not up to us. Not everything will go well. Watch what I do with it, and watch my bucket list along the way.</p><div class="modes"><button class="opt" data-m="show"><div class="num">1</div><b>Showcase<small>About 8 minutes</small></b></button><button class="opt" data-m="full"><div class="num">2</div><b>Full life<small>More moments, every choice is yours</small></b></button></div><p class="keys">Presenter keys. 1, 2, 3 to pick. Space to flip. Enter for the next chapter.</p>';
+  }else if(p=="chapter"){
+    const c=D.chapters[S.ci];
+    h='<div class="chead"><div class="pills"><span class="pill alt">Chapter '+c.chapter+' of '+D.chapters.length+'</span><span class="pill alt">'+c.start+(c.end!=c.start?" to "+c.end:"")+'</span></div><h2>'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p></div>';
+    S.evs.forEach((e,i)=>{if(e.skip||!e.card||i>S.ei)return;h+=evHTML(e,i==S.ei)});
+    if(!active())h+='<div id="active"><button class="go" data-a="next">'+(S.ci<D.chapters.length-1?"Next chapter":"See how my life turned out")+'</button></div>';
   }else if(p=="end"){
-    const url=cfg.share_url||location.href.split("#")[0];
-    h='<div class="when"><span class="pill">'+S.year+' · age '+(S.year-birth())+'</span><span class="pill alt">The life you designed</span></div><h2>'+ending("work")+'</h2><div class="end"><div><b>My people</b><span>'+ending("love")+'</span></div><div><b>Home</b><span>'+ending("home")+'</span></div><div><b>My impact</b><span>'+ending("impact")+'</span></div></div><p class="close">'+esc(cfg.closing_line||"")+'</p><button class="go" data-a="restart">Live it again</button><div class="share"><div id="qr"></div><div><h3>Your turn</h3><p>Scan to play my life on your phone. Make the calls you would make in my shoes.</p><p>'+esc(url)+'</p></div></div>';
+    const t=S.tones;
+    h='<div class="pills"><span class="pill">'+S.year+' · age '+(S.year-birth())+'</span><span class="pill alt">The life you designed</span></div><div class="chead"><h2>'+ending("story")+'</h2></div><div class="end"><div><b>Today</b><span>'+esc(S.st.job)+'. Home is '+esc(S.st.city)+'.</span></div><div><b>My people</b><span>'+ending("love")+'</span></div><div><b>My impact</b><span>'+ending("impact")+'</span></div></div><p class="tally">'+(t.good||0)+' moments went my way, '+(t.mixed||0)+' were mixed, and '+(t.hard||0)+' were hard. Every one of them came with an opportunity.</p><p class="close">'+esc(cfg.closing_line||"")+'</p><button class="go" data-a="restart">Live it again</button><div class="share"><div id="qr"></div><div><h3>Your turn</h3><p>Scan to play my life on your phone. Make the calls you would make in my shoes.</p><p>'+esc(shareUrl())+'</p></div></div>';
   }
-  $("scene").innerHTML='<div class="scene">'+h+'</div>';
-  if(p=="end"&&window.QRCode){try{new QRCode($("qr"),{text:cfg.share_url||location.href.split("#")[0],width:150,height:150})}catch(e){}}
+  $("scene").innerHTML=h;
+  if(p=="end"&&window.QRCode){try{new QRCode($("qr"),{text:shareUrl(),width:150,height:150})}catch(e){}}
 }
-function render(){timeline();snapshot();scene()}
+function render(focus){
+  timeline();snapshot();scene();
+  if(focus){const a=$("active");if(a)requestAnimationFrame(()=>a.scrollIntoView({behavior:"smooth",block:"center"}))}
+}
 
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||!S)return;
   if(b.id=="restart"||b.dataset.a=="restart")return reset();
   if(b.dataset.m){S.mode=b.dataset.m;return next()}
-  if(b.dataset.a=="next"||b.dataset.a=="flip")return next();
+  if(b.dataset.a=="next")return next();
+  if(b.dataset.a=="flip")return flip();
   if(b.dataset.i!==undefined)choose(+b.dataset.i);
 });
 document.addEventListener("keydown",e=>{
   if(!S)return;
   if(S.phase=="start"&&(e.key=="1"||e.key=="2")){S.mode=e.key=="1"?"show":"full";return next()}
   if(/^[1-9]$/.test(e.key))choose(+e.key-1);
-  else if(e.key==" "&&S.phase=="facedown"){e.preventDefault();next()}
-  else if(e.key==" "&&S.phase=="choose"&&S.card.choices.length==1&&!S.card.choices[0].label){e.preventDefault();choose(0)}
+  else if(e.key==" "){e.preventDefault();flip()}
   else if(e.key=="Enter"&&!e.target.closest("button"))next();
 });
 load();
