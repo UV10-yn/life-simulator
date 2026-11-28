@@ -1,0 +1,10 @@
+dream,requires
+Work in the sports industry,sports=1|path=player|path=coach
+Make a lot of money,money>=3
+"Live in NYC, Miami or Tel Aviv",dreamcity=1
+Travel somewhere new every year,travel>=2
+Give back to my parents,parents=1
+Have at least one dog,dog=1
+Stay in great shape,shape=1
+Stay hungry to make an impact on others,impact>=2
+Look back with no regrets,

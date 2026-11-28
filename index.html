@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Life Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  warm, personal, match day energy, readable from the back row
+   IDEA   a life lived like a season, every year a marker on the timeline and every choice a card
+   PICTURE the growing timeline band plus the live story card the class plays
+   COLOUR and TYPE  Northwestern purple, pitch green, yellow card accent; Barlow Condensed over Barlow
+   LAYOUT  top bar, timeline band, story card with the life snapshot beside it, stacking on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120a22);--ink:light-dark(#170d28,#f3effa);--soft:light-dark(#5b5170,#b8aecb);
+--card:light-dark(#f4f0fa,#1d1433);--line:light-dark(#ddd3ec,#3a2c58);
+--purple:#4E2A84;--pink:light-dark(#4E2A84,#c7b3ee);--pitch:light-dark(#1d6b43,#0f3d26);--y:#ffd23f;--good:light-dark(#1d6b43,#6fd39d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.top{background:var(--purple);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
+.top .disp{font-size:28px}.top small{display:block;font-size:14px;opacity:.85}
+.ghost{background:transparent;border:2px solid rgba(255,255,255,.6);border-radius:999px;padding:8px 18px;min-height:44px;color:#fff;font-weight:600}
+.band{background:var(--pitch);color:#fff;padding:16px max(5vw,16px)}
+.tl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;max-width:1240px;margin:0 auto}
+.tl .ch{flex:none;align-self:stretch;display:flex;align-items:center;font:800 15px "Barlow Condensed",sans-serif;color:var(--y);padding:0 4px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.mk{flex:none;width:150px;scroll-snap-align:end;background:rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 10px;animation:pop .4s ease}
+.mk b{display:block;font:800 20px "Barlow Condensed",sans-serif;color:var(--y)}
+.mk span{display:block;font-size:14px;line-height:1.25}
+.mk.now{border-color:var(--y)}
+.tl .empty{opacity:.8;font-size:15px;padding:10px 0}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stage{max-width:1240px;margin:0 auto;padding:clamp(22px,3.5vw,44px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.scene{animation:pop .45s ease}
+.when{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{background:var(--y);color:#1b1200;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
+.pill.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.scene h2{font-size:clamp(34px,4.6vw,52px);color:var(--pink);margin-bottom:10px}
+.lead{font-size:19px;color:var(--soft);max-width:62ch;margin:0 0 22px}
+.opts{display:grid;gap:12px}
+.opt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;min-height:80px;transition:transform .15s,border-color .15s}
+.opt:hover{transform:translateY(-2px);border-color:var(--pink)}
+.num{width:52px;height:52px;border-radius:14px;background:var(--purple);color:#fff;display:grid;place-items:center;font:800 26px "Barlow Condensed",sans-serif}
+.opt h3{font-size:26px}
+.go{background:var(--purple);color:#fff;border:0;border-radius:999px;padding:14px 30px;min-height:52px;font-weight:600;font-size:18px;margin:20px 10px 0 0}
+.go:hover{filter:brightness(1.15)}
+.go.alt{background:transparent;color:var(--pink);border:2px solid var(--pink)}
+.res{background:var(--purple);color:#fff;border-radius:20px;padding:clamp(20px,3vw,30px)}
+.res .picked{font-size:15px;opacity:.85;margin-bottom:6px}
+.res p{margin:0;font-size:21px;max-width:60ch}
+.sil{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
+.sil b{font:800 20px "Barlow Condensed",sans-serif;color:var(--y);display:block}
+.facedown{width:min(100%,360px);aspect-ratio:3/4;border:3px solid var(--y);border-radius:22px;background:var(--pitch);color:#fff;display:grid;place-items:center;text-align:center;background-image:radial-gradient(circle at 50% 50%,transparent 58px,rgba(255,255,255,.2) 59px 61px,transparent 62px),linear-gradient(transparent calc(50% - 1px),rgba(255,255,255,.2) 0 calc(50% + 1px),transparent 0);transition:transform .2s}
+.facedown:hover{transform:rotate(-2deg) scale(1.02)}
+.facedown .disp{font-size:44px;color:var(--y)}.facedown small{display:block;margin-top:6px;font-size:15px}
+.side{display:grid;gap:16px;position:sticky;top:16px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px}
+.panel h3{font-size:24px;color:var(--pink);margin-bottom:6px}
+.snap{display:grid;gap:8px;margin:0}
+.snap div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;font-size:16px}
+.snap dt{color:var(--soft)}.snap dd{margin:0;font-weight:600}
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:16px}
+.bl li{display:flex;gap:10px;align-items:center}
+.bl i{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px}
+.bl li.on i{background:var(--good);border-color:var(--good);color:#fff}
+.bl li.on{font-weight:600}
+.end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.end div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.end b{display:block;font:800 20px "Barlow Condensed",sans-serif;color:var(--pink)}
+.end span{font-size:16px}
+.close{font:800 clamp(26px,3.2vw,36px)/1.15 "Barlow Condensed",sans-serif;color:var(--pink);max-width:30ch;margin:22px 0 4px}
+.share{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:24px;background:var(--pitch);color:#fff;border-radius:20px;padding:20px}
+.share #qr{background:#fff;padding:10px;border-radius:12px;line-height:0}
+.share h3{font-size:30px;color:var(--y)}.share p{margin:4px 0 0;font-size:16px;overflow-wrap:anywhere}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.keys{font-size:14px;color:var(--soft);margin-top:18px}
+.err{background:var(--card);border:2px solid var(--y);border-radius:16px;padding:20px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.end,.modes{grid-template-columns:minmax(0,1fr)}.mk{width:124px}.go{width:100%;margin-right:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><div class="disp" id="brand">My Life Simulator</div><small id="who"></small></div>
+  <button class="ghost" id="restart">Start over</button>
+</header>
+<section class="band"><div class="tl" id="tl"></div></section>
+<main class="stage">
+  <div id="scene"></div>
+  <aside class="side">
+    <div class="panel"><h3>Life right now</h3><dl class="snap" id="snap"></dl></div>
+    <div class="panel"><h3>Bucket list</h3><ul class="bl" id="bucket"></ul></div>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+function parseCSV(t){
+  const rows=[];let row=[],f="",q=false;
+  t=t.replace(/^﻿/,"");
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==","){row.push(f);f=""}
+    else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);rows.push(row);row=[];f=""}
+    else f+=c}
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  const h=rows.shift().map(s=>s.trim());
+  return rows.filter(r=>r.some(x=>x.trim()!=="")).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??"").trim()])));
+}
+
+/* conditions like  love=dating|partner & money>=3 , or sports=1|path=player */
+function test(cond,st){
+  if(!cond)return true;
+  return cond.split("&").every(cl=>{
+    const parts=cl.split("|").map(s=>s.trim()).filter(Boolean);let last=null;
+    return parts.some(p=>{
+      const m=p.match(/^([\w]+)\s*(>=|<=|!=|=|>|<)\s*(.*)$/);
+      let k,op,v;if(m){[,k,op,v]=m;last=[k,op]}else if(last){[k,op]=last;v=p}else return false;
+      const a=st[k]??"",num=!isNaN(parseFloat(v))&&!isNaN(parseFloat(a===""?0:a));
+      const A=num?parseFloat(a===""?0:a):String(a).toLowerCase(),B=num?parseFloat(v):v.toLowerCase();
+      return op=="="?A==B:op=="!="?A!=B:op==">="?A>=B:op=="<="?A<=B:op==">"?A>B:A<B});
+  });
+}
+function applyFx(fx,st){
+  (fx||"").split(";").map(s=>s.trim()).filter(Boolean).forEach(e=>{
+    let m=e.match(/^(\w+)\s*([+-])=\s*(-?[\d.]+)$/);
+    if(m){st[m[1]]=(parseFloat(st[m[1]])||0)+(m[2]=="+"?1:-1)*parseFloat(m[3]);return}
+    m=e.match(/^(\w+)\s*=\s*(.*)$/);if(m)st[m[1]]=isNaN(+m[2])||m[2]===""?m[2]:+m[2];
+  });
+}
+const pickW=(arr,w)=>{const t=arr.reduce((s,x)=>s+Math.max(0,w(x)),0);let r=Math.random()*t;for(const x of arr){r-=Math.max(0,w(x));if(r<=0)return x}return arr[arr.length-1]};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+let D,S,cfg={};
+const LOVE={single:"Single",dating:"Dating someone special",partner:"In a serious relationship",married:"Married"};
+
+async function load(){
+  try{
+    const get=n=>fetch("data/"+n+".csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw n;return r.text()}).then(parseCSV);
+    const [sc,ch,en,bu,se]=await Promise.all(["scenarios","chapters","endings","bucket_list","settings"].map(get));
+    se.forEach(r=>cfg[r.key]=r.value);
+    const cards={},order=[];let cur=null;
+    sc.forEach(r=>{
+      const id=r.card_id||cur;if(!id)return;cur=id;
+      if(!cards[id]){cards[id]={id,choices:[],chapter:0};order.push(id)}
+      const c=cards[id];
+      ["chapter","type","requires","card_weight","title","setup"].forEach(k=>{if(r[k]&&!c[k])c[k]=r[k]});
+      let ch=c.choices.find(x=>x.label==(r.choice||""));
+      if(!ch){ch={label:r.choice||"",outs:[]};c.choices.push(ch)}
+      if(r.outcome)ch.outs.push({w:+r.outcome_weight||1,text:r.outcome,sil:r.silver_lining,fx:r.effects,label:r.timeline_label});
+    });
+    D={cards:order.map(i=>cards[i]),chapters:ch.map(c=>({...c,chapter:+c.chapter,start:+c.start_year,end:+c.end_year})).sort((a,b)=>a.chapter-b.chapter),endings:en,bucket:bu};
+    $("brand").textContent=cfg.title||"My Life Simulator";$("who").textContent=(cfg.name||"")+" · Designing Your Life showcase";
+    document.title=cfg.title||"My Life Simulator";
+    reset();
+  }catch(e){
+    $("scene").innerHTML='<div class="err"><h2>Could not load the scenario sheets</h2><p class="lead">The page reads its stories from the data folder. Open it from GitHub Pages, or run a local server in the project folder (for example python3 -m http.server) and open localhost in the browser.</p></div>';
+  }
+}
+
+function reset(){
+  S={st:{path:"student",city:cfg.start_city||"Evanston",job:cfg.start_job||"",love:"single",kids:0,dog:0,money:1,shape:1,parents:0,sports:0,impact:0,travel:0,dreamcity:0},
+     phase:"start",mode:"show",ci:0,queue:[],card:null,year:2026,used:new Set(),marks:[],result:null};
+  render();
+}
+const birth=()=>+cfg.birth_year||2002;
+const tpl=s=>esc(s).replace(/\{(\w+)\}/g,(_,k)=>esc(k=="age"?S.year-birth():k=="year"?S.year:S.st[k]??""));
+
+function buildChapter(){
+  const c=D.chapters[S.ci],n=S.mode=="show"?1:2,q=[];
+  const span=Math.max(1,c.end-c.start);
+  q.push({type:"crossroads",year:c.start});
+  const ys=[];for(let i=0;i<n;i++)ys.push(span<2?c.end:rnd(c.start+1,c.end-(c.chapter==D.chapters.length?0:1)));
+  ys.sort((a,b)=>a-b).forEach(y=>q.push({type:"curveball",year:y}));
+  S.queue=q;
+}
+function drawCard(slot){
+  const ch=D.chapters[S.ci].chapter;
+  const pool=D.cards.filter(c=>(+c.chapter==ch||c.chapter=="any")&&(c.type||"curveball")==slot.type&&!S.used.has(c.id)&&test(c.requires,S.st));
+  if(!pool.length)return null;
+  return pickW(pool,c=>+c.card_weight||1);
+}
+function advance(){
+  while(true){
+    if(!S.queue.length){
+      if(S.ci>=D.chapters.length-1){S.phase="end";S.year=D.chapters.at(-1).end;return}
+      S.ci++;buildChapter();
+    }
+    const slot=S.queue.shift(),c=drawCard(slot);
+    if(!c)continue;
+    S.used.add(c.id);S.card=c;S.year=Math.max(S.year,slot.year);S.result=null;
+    S.phase=c.type=="crossroads"?"choose":"facedown";return;
+  }
+}
+function choose(i){
+  const c=S.card;if(!c||S.phase!="choose")return;
+  const ch=c.choices[i];if(!ch||!ch.outs.length)return;
+  const o=pickW(ch.outs,x=>x.w);
+  applyFx(o.fx,S.st);
+  S.marks.push({year:S.year,age:S.year-birth(),label:o.label||c.title,ch:D.chapters[S.ci].title});
+  S.result={choice:ch.label,o};S.phase="result";render();
+}
+function next(){
+  if(S.phase=="start"){S.ci=0;buildChapter();advance()}
+  else if(S.phase=="result")advance();
+  else if(S.phase=="facedown"){S.phase="choose";if(S.card.choices.length==1&&!S.card.choices[0].label){render();return}}
+  else return;
+  render();scrollTo({top:0,behavior:"smooth"});
+}
+
+function timeline(){
+  if(!S.marks.length){$("tl").innerHTML='<div class="empty">Fall 2026. Age '+(2026-birth())+'. '+esc(cfg.start_job||"")+'. The story starts here.</div>';return}
+  let last="";
+  $("tl").innerHTML=S.marks.map((m,i)=>{const sep=m.ch!=last?'<div class="ch">'+esc(m.ch)+'</div>':"";last=m.ch;
+    return sep+'<div class="mk'+(i==S.marks.length-1?" now":"")+'"><b>'+m.year+' · '+m.age+'</b><span>'+esc(m.label)+'</span></div>'}).join("");
+  const tl=$("tl");requestAnimationFrame(()=>tl.scrollTo({left:tl.scrollWidth,behavior:"smooth"}));
+}
+function snapshot(){
+  const s=S.st,kids=+s.kids||0;
+  const rows=[["Year",S.year+" · age "+(S.year-birth())],["Home",s.city],["Work",s.job],["Love",LOVE[s.love]||s.love],["Family",kids?kids+(kids>1?" kids":" kid"):"No kids yet"],["Dog",+s.dog?"Yes, best friend":"Not yet"]];
+  $("snap").innerHTML=rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join("");
+  const end=S.phase=="end";
+  $("bucket").innerHTML=D.bucket.map(b=>{const on=b.requires?test(b.requires,s):end;return '<li class="'+(on?"on":"")+'"><i>'+(on?"✓":"")+'</i>'+esc(b.dream)+'</li>'}).join("");
+}
+function ending(sec){
+  const m=D.endings.filter(e=>e.section==sec&&test(e.requires,S.st));
+  if(!m.length)return"";
+  const best=m.filter(e=>e.requires);return tpl((best[0]||m[0]).text);
+}
+function scene(){
+  const p=S.phase,c=S.card,ch=D.chapters[S.ci];let h="";
+  const head=()=>'<div class="when"><span class="pill">'+S.year+' · age '+(S.year-birth())+'</span><span class="pill alt">Chapter '+ch.chapter+' · '+esc(ch.title)+'</span>'+(c.type=="curveball"?'<span class="pill alt">Life happens</span>':'<span class="pill alt">Crossroads</span>')+'</div>';
+  if(p=="start"){
+    h='<div class="when"><span class="pill">Fall 2026 · age '+(2026-birth())+'</span></div><h2>You are in control of the next 30 years of my life</h2><p class="lead">At every crossroads you choose my next move. Some cards are out of anyone\'s control. Life is random, so the same choices will not lead to the same life twice. Watch what happens to my bucket list along the way.</p><div class="modes"><button class="opt" data-m="show"><div class="num">1</div><div><h3>Showcase</h3><span class="lead" style="font-size:16px;margin:0">Short version, about 5 minutes</span></div></button><button class="opt" data-m="full"><div class="num">2</div><div><h3>Full life</h3><span class="lead" style="font-size:16px;margin:0">More cards per chapter</span></div></button></div><p class="keys">Keys for the presenter. 1, 2, 3 to pick. Space to flip a card. Enter to continue.</p>';
+  }else if(p=="facedown"){
+    h=head()+'<h2>Something unexpected happens</h2><p class="lead">This part is not up to us. Flip the card.</p><button class="facedown" data-a="flip"><div><div class="disp">Life happens</div><small>Tap or press Space</small></div></button>';
+  }else if(p=="choose"){
+    const solo=c.choices.length==1&&!c.choices[0].label;
+    h=head()+'<h2>'+tpl(c.title)+'</h2><p class="lead">'+tpl(c.setup)+'</p>'+(solo?'<button class="go" data-i="0">See what happens</button>':'<div class="opts">'+c.choices.map((x,i)=>'<button class="opt" data-i="'+i+'"><div class="num">'+(i+1)+'</div><div><h3>'+tpl(x.label)+'</h3></div></button>').join("")+'</div>');
+  }else if(p=="result"){
+    const r=S.result;
+    h=head()+'<h2>'+tpl(c.title)+'</h2><div class="res">'+(r.choice?'<div class="picked">We chose '+tpl(r.choice)+'</div>':"")+'<p>'+tpl(r.o.text)+'</p>'+(r.o.sil?'<div class="sil"><b>Why this is still a win</b>'+tpl(r.o.sil)+'</div>':"")+'</div><button class="go" data-a="next">'+(S.queue.length||S.ci<D.chapters.length-1?"Keep living":"See how my life turned out")+'</button>';
+  }else if(p=="end"){
+    const url=cfg.share_url||location.href.split("#")[0];
+    h='<div class="when"><span class="pill">'+S.year+' · age '+(S.year-birth())+'</span><span class="pill alt">The life you designed</span></div><h2>'+ending("work")+'</h2><div class="end"><div><b>My people</b><span>'+ending("love")+'</span></div><div><b>Home</b><span>'+ending("home")+'</span></div><div><b>My impact</b><span>'+ending("impact")+'</span></div></div><p class="close">'+esc(cfg.closing_line||"")+'</p><button class="go" data-a="restart">Live it again</button><div class="share"><div id="qr"></div><div><h3>Your turn</h3><p>Scan to play my life on your phone. Make the calls you would make in my shoes.</p><p>'+esc(url)+'</p></div></div>';
+  }
+  $("scene").innerHTML='<div class="scene">'+h+'</div>';
+  if(p=="end"&&window.QRCode){try{new QRCode($("qr"),{text:cfg.share_url||location.href.split("#")[0],width:150,height:150})}catch(e){}}
+}
+function render(){timeline();snapshot();scene()}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||!S)return;
+  if(b.id=="restart"||b.dataset.a=="restart")return reset();
+  if(b.dataset.m){S.mode=b.dataset.m;return next()}
+  if(b.dataset.a=="next"||b.dataset.a=="flip")return next();
+  if(b.dataset.i!==undefined)choose(+b.dataset.i);
+});
+document.addEventListener("keydown",e=>{
+  if(!S)return;
+  if(S.phase=="start"&&(e.key=="1"||e.key=="2")){S.mode=e.key=="1"?"show":"full";return next()}
+  if(/^[1-9]$/.test(e.key))choose(+e.key-1);
+  else if(e.key==" "&&S.phase=="facedown"){e.preventDefault();next()}
+  else if(e.key==" "&&S.phase=="choose"&&S.card.choices.length==1&&!S.card.choices[0].label){e.preventDefault();choose(0)}
+  else if(e.key=="Enter"&&!e.target.closest("button"))next();
+});
+load();
+}
+</script>
+</body>
+</html>
