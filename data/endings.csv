@@ -1,5 +1,5 @@
 section,requires,text
-story,ucl=1,The kid from Ra'anana who coached on the Champions League stage
+story,ucl=1,The kid from Israel who coached on the Champions League stage
 story,company=2,"Built a company, sold it, and kept going"
 story,national=1,Came home to represent Israel from the sideline
 story,history~player&history~business,From the pitch to the front office
@@ -10,11 +10,11 @@ story,path=coach,Coaching the next generation of players
 story,company=1,Built my own company in sports
 story,path=business,Built a career in sports business
 story,,Built a life around the game I love
-love,love=married&kids>=2,"Married, with a house full of kids and noise"
-love,love=married&kids>=1,"Married, with a kid who has their own dreams"
-love,love=married,Married to my best friend
-love,love=partner,"With my partner, no rush, very happy"
-love,love=dating,Falling for someone new
+love,love=married&kids>=2,"Married to my wife, with a house full of kids and noise"
+love,love=married&kids>=1,"Married to my wife, with a kid who has their own dreams"
+love,love=married,"Married to my wife, my best friend"
+love,love=partner,"With my girlfriend, no rush, very happy"
+love,love=dating,Falling for a new girlfriend
 love,friend>=1,"Single, surrounded by friends who feel like family"
 love,,"Single, and at peace with it"
 impact,impact>=4,Hundreds of young players and professionals carry my lessons forward
