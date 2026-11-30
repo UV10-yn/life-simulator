@@ -209,6 +209,7 @@ function nextEvent(){
     const e=S.evs[S.ei],c=draw(e);
     if(!c){e.skip=true;continue}
     S.used.add(c.id);e.card=c;S.year=Math.max(S.year,e.year);e.flipped=e.type=="crossroads";
+    if(!e.flipped&&S.mode=="show"&&(cfg.auto_reveal||"").toLowerCase()=="yes"&&!voteNeeded(c,e)){e.flipped=true;e.autoShown=true;resolve(e,Math.floor(Math.random()*c.choices.length),true);return}
     return;
   }
 }
