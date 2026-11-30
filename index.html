@@ -190,7 +190,7 @@ const tpl=s=>esc(s).replace(/\{(\w+)\}/g,(_,k)=>esc(k=="age"?S.year-birth():k=="
 
 function startChapter(){
   S.ci++;const c=D.chapters[S.ci];
-  const slots=((S.mode=="show"?c.showcase_slots:c.full_slots)||(S.mode=="show"?"life":"life,life")).split(",").map(x=>x.trim()).filter(Boolean).sort((x,y)=>(y.startsWith("love")?1:0)-(x.startsWith("love")?1:0));
+  const slots=((S.mode=="show"?c.showcase_slots:c.full_slots)||(S.mode=="show"?"life":"life,life")).split(",").map(x=>x.trim()).filter(x=>x&&x!="none").sort((x,y)=>(y.startsWith("love")?1:0)-(x.startsWith("love")?1:0));
   const span=c.end-c.start<2;
   const yr=t=>span?c.end:t.startsWith("love")?rnd(c.start+1,Math.min(c.end,c.start+3)):rnd(c.start+1,c.end);
   S.evs=[{type:"crossroads",year:c.start}].concat(slots.map(t=>({type:"curveball",track:t.replace(/[?!]/g,""),optional:t.includes("?"),auto:t.includes("!"),year:yr(t)})).sort((a,b)=>a.year-b.year));
